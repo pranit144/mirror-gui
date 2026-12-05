@@ -21,8 +21,10 @@ test.describe('Mirror Operations', () => {
     await expect(page.getByText('ImageSetConfiguration File', { exact: true })).toBeVisible({ timeout: 10000 });
   });
 
-  test('Mirror Destination Folder label is present', async ({ page }) => {
-    await expect(page.getByText('Mirror Destination Folder')).toBeVisible({ timeout: 10000 });
+  test('each-run storage note is present', async ({ page }) => {
+    await expect(
+      page.getByText(/each run is stored in its own folder/i),
+    ).toBeVisible({ timeout: 10000 });
   });
 
   test('Advanced Options section is present and expandable', async ({ page }) => {
@@ -44,10 +46,6 @@ test.describe('Mirror Operations', () => {
 
     await page.getByLabel('More info about retry delay').click();
     await expect(page.getByText(/roughly doubles after each failed attempt/i)).toBeVisible();
-  });
-
-  test('Mirror Destination Folder shows default toggle text', async ({ page }) => {
-    await expect(page.getByText('default', { exact: true })).toBeVisible({ timeout: 10000 });
   });
 
   test('Operations section title renders', async ({ page }) => {

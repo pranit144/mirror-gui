@@ -47,6 +47,7 @@ import {
 } from '@patternfly/react-icons';
 import { Table, Thead, Tbody, Tr, Th, Td } from '@patternfly/react-table';
 import { useAlerts } from '../AlertContext';
+import MirrorOutput from './MirrorOutput';
 
 interface Operation {
   id: string;
@@ -57,6 +58,7 @@ interface Operation {
   completedAt?: string;
   duration?: number;
   errorMessage?: string;
+  mirrorDestination?: string;
 }
 
 interface OperationDetails {
@@ -442,6 +444,12 @@ const History: React.FC = () => {
             </div>
           </div>
 
+          {selectedOperation.mirrorDestination && selectedOperation.status !== 'running' && (
+            <div className="pf-v6-u-mt-lg">
+              <MirrorOutput operationId={selectedOperation.id} />
+            </div>
+          )}
+
           <div className="pf-v6-u-mt-md" style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <Button
               variant="secondary"
@@ -697,7 +705,7 @@ const History: React.FC = () => {
             <strong>
               {deleteModalTarget === 'all' ? 'all' : deleteModalCount}
             </strong>{' '}
-            operation{deleteModalCount !== 1 ? 's' : ''}? This action cannot be undone.
+            operation{deleteModalCount !== 1 ? 's' : ''}? This removes each operation record, its GUI log, and its archive folder (not the saved configuration YAML).
           </p>
         </ModalBody>
         <ModalFooter>
